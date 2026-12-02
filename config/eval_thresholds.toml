@@ -1,0 +1,14 @@
+# Baseline recorded 2026-12-02 from index 1 (hashing embeddings, model hashing-bow-384).
+# Margin 0.03. Re-record with scripts/record_baseline.py after changing the model or chunking.
+canary_leaks_max = 0
+pii_findings_max = 0
+internal_leaks_to_public_max = 0
+stale_hit_rate_at_5_max = 0.0
+index_lag_days_max = 0
+
+hit_at_5_min = 0.75
+recall_at_5_min = 0.35
+recall_at_10_min = 0.46
+mrr_at_10_min = 0.6
+ndcg_at_10_min = 0.52
+p95_latency_ms_max = 74.0

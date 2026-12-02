@@ -1,0 +1,52 @@
+# Every tunable lives here (blueprint 9.1.1). Any key can be overridden with an env var SAI_<KEY>.
+environment = "dev"                 # dev | test | prod
+scale_profile = "dev"               # dev | demo | stress
+seed = 20260302
+start_date = "2026-03-02"
+days_to_simulate = 3
+run_date = "auto"                   # "auto" or a date (YYYY-MM-DD) whose processing you want to redo
+extraction_overlap_minutes = 15
+grace_runs = 2
+
+# Where the lake layers (bronze/silver/gold) live: "duckdb" (attached files) or "minilake" (Databricks API emulator)
+lake_backend = "duckdb"
+minilake_host = "http://localhost:8000"
+minilake_token = "dev"
+workdir = "."                       # root of lake/, fixtures/, extracts/, source_files/, state/
+
+# Embeddings. "fastembed" = real local model (needs a one-time model download, spike S1);
+# "hashing" = deterministic offline stand-in for tests/CI. Retrieval quality numbers from "hashing" say nothing about a real model.
+embedding_backend = "fastembed"
+embedding_model_id = "BAAI/bge-small-en-v1.5"
+embedding_model_revision = "unpinned-pending-spike-S1"
+embedding_dim = 384
+embedding_batch_size = 64
+
+chunk_size_tokens = 200
+chunk_overlap_tokens = 40
+min_chunk_tokens = 20
+max_chunk_tokens = 320
+chunker_version = "c1"
+
+vector_candidates = 50
+text_candidates = 50
+rrf_k = 60
+max_per_document = 2
+top_k_default = 5
+top_k_max = 20
+fts_config = "english"              # postgres text search config (spike S6)
+vector_index = "none"               # none | hnsw | ivfflat  (spike S2; exact search is fine at dev scale)
+
+near_duplicate_ratio = 95
+index_versions_kept = 2
+bronze_retention_days = 30
+unresolved_alert_days = 3
+sandbox_ttl_days = 30
+
+api_host = "127.0.0.1"
+api_port = 8080
+latency_sample_size = 200
+
+masking_salt = "dev-only-salt"
+# inject_defects defaults to true in dev/test and false in prod when left out
+log_level = "INFO"

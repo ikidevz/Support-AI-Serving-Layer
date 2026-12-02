@@ -1,0 +1,884 @@
+# Table registry: source of truth for owner, steward, grain, description, certification and consumers (blueprint 8.7).
+# Loaded into each catalog's ops schema by script 17. Certification is a pull request that changes this file.
+
+[[table]]
+layer = "bronze"
+schema = "helpdesk"
+table = "customer"
+kind = "raw"
+owner_role = "data_engineer"
+steward = "support_steward"
+grain = "One extracted version of one customer row"
+description = "Raw helpdesk customer rows exactly as extracted, with lineage columns. Restricted to data engineering."
+contains_pii = true
+pii_columns = ["customer.first_name", "customer.last_name", "customer.email_address", "customer.phone"]
+certification = "n/a"
+caveats = ""
+freshness_sla_hours = 24
+consumers = ["data_engineer"]
+retention_days = 30
+disposition = "delete_after_retention"
+contract_version = 1
+adr_ref = ""
+how_to_use = ""
+
+[[table]]
+layer = "bronze"
+schema = "helpdesk"
+table = "agent"
+kind = "raw"
+owner_role = "data_engineer"
+steward = "support_steward"
+grain = "One extracted version of one agent row"
+description = "Raw helpdesk agent rows exactly as extracted, with lineage columns. Restricted to data engineering."
+contains_pii = true
+pii_columns = ["agent.full_name", "agent.email_address"]
+certification = "n/a"
+caveats = ""
+freshness_sla_hours = 24
+consumers = ["data_engineer"]
+retention_days = 30
+disposition = "delete_after_retention"
+contract_version = 1
+adr_ref = ""
+how_to_use = ""
+
+[[table]]
+layer = "bronze"
+schema = "helpdesk"
+table = "ticket"
+kind = "raw"
+owner_role = "data_engineer"
+steward = "support_steward"
+grain = "One extracted version of one ticket row"
+description = "Raw helpdesk ticket rows exactly as extracted, with lineage columns. Restricted to data engineering."
+contains_pii = true
+pii_columns = ["ticket.subject"]
+certification = "n/a"
+caveats = ""
+freshness_sla_hours = 24
+consumers = ["data_engineer"]
+retention_days = 30
+disposition = "delete_after_retention"
+contract_version = 1
+adr_ref = ""
+how_to_use = ""
+
+[[table]]
+layer = "bronze"
+schema = "helpdesk"
+table = "ticket_message"
+kind = "raw"
+owner_role = "data_engineer"
+steward = "support_steward"
+grain = "One extracted version of one message row"
+description = "Raw helpdesk ticket_message rows exactly as extracted, with lineage columns. Restricted to data engineering."
+contains_pii = true
+pii_columns = ["ticket_message.body"]
+certification = "n/a"
+caveats = ""
+freshness_sla_hours = 24
+consumers = ["data_engineer"]
+retention_days = 30
+disposition = "delete_after_retention"
+contract_version = 1
+adr_ref = ""
+how_to_use = ""
+
+[[table]]
+layer = "bronze"
+schema = "knowledge_base"
+table = "article"
+kind = "raw"
+owner_role = "data_engineer"
+steward = "knowledge_steward"
+grain = "One article row as delivered"
+description = "Raw knowledge-base article rows as delivered in source files (planted canaries only)."
+contains_pii = false
+pii_columns = []
+certification = "n/a"
+caveats = ""
+freshness_sla_hours = 24
+consumers = ["data_engineer"]
+retention_days = 30
+disposition = "delete_after_retention"
+contract_version = 1
+adr_ref = ""
+how_to_use = ""
+
+[[table]]
+layer = "bronze"
+schema = "knowledge_base"
+table = "article_version"
+kind = "raw"
+owner_role = "data_engineer"
+steward = "knowledge_steward"
+grain = "One article version row as delivered"
+description = "Raw knowledge-base article_version rows as delivered in source files (planted canaries only)."
+contains_pii = false
+pii_columns = []
+certification = "n/a"
+caveats = ""
+freshness_sla_hours = 24
+consumers = ["data_engineer"]
+retention_days = 30
+disposition = "delete_after_retention"
+contract_version = 1
+adr_ref = ""
+how_to_use = ""
+
+[[table]]
+layer = "bronze"
+schema = "product_catalog"
+table = "product"
+kind = "raw"
+owner_role = "data_engineer"
+steward = "knowledge_steward"
+grain = "One product row as delivered"
+description = "Raw product reference rows as delivered in source files."
+contains_pii = false
+pii_columns = []
+certification = "n/a"
+caveats = ""
+freshness_sla_hours = 24
+consumers = ["data_engineer"]
+retention_days = 30
+disposition = "delete_after_retention"
+contract_version = 1
+adr_ref = ""
+how_to_use = ""
+
+[[table]]
+layer = "bronze"
+schema = "product_catalog"
+table = "release"
+kind = "raw"
+owner_role = "data_engineer"
+steward = "knowledge_steward"
+grain = "One release row as delivered"
+description = "Raw release reference rows as delivered in source files."
+contains_pii = false
+pii_columns = []
+certification = "n/a"
+caveats = ""
+freshness_sla_hours = 24
+consumers = ["data_engineer"]
+retention_days = 30
+disposition = "delete_after_retention"
+contract_version = 1
+adr_ref = ""
+how_to_use = ""
+
+[[table]]
+layer = "bronze"
+schema = "product_catalog"
+table = "topic"
+kind = "raw"
+owner_role = "data_engineer"
+steward = "knowledge_steward"
+grain = "One support topic row as delivered"
+description = "Raw topic reference rows as delivered in source files."
+contains_pii = false
+pii_columns = []
+certification = "n/a"
+caveats = ""
+freshness_sla_hours = 24
+consumers = ["data_engineer"]
+retention_days = 30
+disposition = "delete_after_retention"
+contract_version = 1
+adr_ref = ""
+how_to_use = ""
+
+[[table]]
+layer = "bronze"
+schema = "ops"
+table = "file_registry"
+kind = "reference"
+owner_role = "data_engineer"
+steward = "support_steward"
+grain = "One loaded source file"
+description = "Which source files were loaded, with checksum and row counts."
+contains_pii = false
+pii_columns = []
+certification = "n/a"
+caveats = ""
+freshness_sla_hours = 24
+consumers = ["data_engineer"]
+retention_days = 0
+disposition = "kept"
+contract_version = 1
+adr_ref = ""
+how_to_use = ""
+
+[[table]]
+layer = "bronze"
+schema = "ops"
+table = "bronze_purge_register"
+kind = "reference"
+owner_role = "data_engineer"
+steward = "support_steward"
+grain = "One redaction of one bronze file"
+description = "Record of every permitted rewrite of bronze (erasure only)."
+contains_pii = false
+pii_columns = []
+certification = "n/a"
+caveats = ""
+freshness_sla_hours = 24
+consumers = ["data_engineer"]
+retention_days = 0
+disposition = "kept"
+contract_version = 1
+adr_ref = ""
+how_to_use = ""
+
+[[table]]
+layer = "bronze"
+schema = "ops"
+table = "lineage"
+kind = "reference"
+owner_role = "data_engineer"
+steward = "support_steward"
+grain = "One script run and output table"
+description = "Lineage of bronze loads."
+contains_pii = false
+pii_columns = []
+certification = "n/a"
+caveats = ""
+freshness_sla_hours = 24
+consumers = ["data_engineer"]
+retention_days = 0
+disposition = "kept"
+contract_version = 1
+adr_ref = ""
+how_to_use = ""
+
+[[table]]
+layer = "silver"
+schema = "support"
+table = "customer"
+kind = "entity"
+owner_role = "data_engineer"
+steward = "support_steward"
+grain = "One customer reference (hashed key)"
+description = "Masked customer reference: plan tier and erased flag only, no personal fields."
+contains_pii = false
+pii_columns = []
+certification = "n/a"
+caveats = ""
+freshness_sla_hours = 24
+consumers = ["analytics_engineer", "data_scientist"]
+retention_days = 0
+disposition = ""
+contract_version = 1
+adr_ref = ""
+how_to_use = ""
+
+[[table]]
+layer = "silver"
+schema = "support"
+table = "agent"
+kind = "entity"
+owner_role = "data_engineer"
+steward = "support_steward"
+grain = "One agent"
+description = "Agents with fake names and hashed usernames."
+contains_pii = false
+pii_columns = []
+certification = "n/a"
+caveats = ""
+freshness_sla_hours = 24
+consumers = ["analytics_engineer", "data_scientist"]
+retention_days = 0
+disposition = ""
+contract_version = 1
+adr_ref = ""
+how_to_use = ""
+
+[[table]]
+layer = "silver"
+schema = "support"
+table = "ticket"
+kind = "entity"
+owner_role = "data_engineer"
+steward = "support_steward"
+grain = "One canonical or duplicate-flagged ticket"
+description = "Cleaned tickets with topic label, resolution time and duplicate cluster."
+contains_pii = false
+pii_columns = []
+certification = "n/a"
+caveats = ""
+freshness_sla_hours = 24
+consumers = ["analytics_engineer", "data_scientist"]
+retention_days = 0
+disposition = ""
+contract_version = 1
+adr_ref = ""
+how_to_use = ""
+
+[[table]]
+layer = "silver"
+schema = "support"
+table = "ticket_message"
+kind = "entity"
+owner_role = "data_engineer"
+steward = "support_steward"
+grain = "One cleaned message"
+description = "Messages with markup, signatures and quoted history removed and PII masked."
+contains_pii = false
+pii_columns = []
+certification = "n/a"
+caveats = ""
+freshness_sla_hours = 24
+consumers = ["analytics_engineer", "data_scientist"]
+retention_days = 0
+disposition = ""
+contract_version = 1
+adr_ref = ""
+how_to_use = ""
+
+[[table]]
+layer = "silver"
+schema = "knowledge"
+table = "article_version"
+kind = "entity"
+owner_role = "data_engineer"
+steward = "knowledge_steward"
+grain = "One article version"
+description = "Article versions with masked cleaned text and current flag."
+contains_pii = false
+pii_columns = []
+certification = "n/a"
+caveats = ""
+freshness_sla_hours = 24
+consumers = ["analytics_engineer", "data_scientist"]
+retention_days = 0
+disposition = ""
+contract_version = 1
+adr_ref = ""
+how_to_use = ""
+
+[[table]]
+layer = "silver"
+schema = "knowledge"
+table = "article_current"
+kind = "entity"
+owner_role = "data_engineer"
+steward = "knowledge_steward"
+grain = "One article (its current version)"
+description = "Latest published version of each article."
+contains_pii = false
+pii_columns = []
+certification = "n/a"
+caveats = ""
+freshness_sla_hours = 24
+consumers = ["analytics_engineer"]
+retention_days = 0
+disposition = ""
+contract_version = 1
+adr_ref = ""
+how_to_use = ""
+
+[[table]]
+layer = "silver"
+schema = "product"
+table = "product"
+kind = "reference"
+owner_role = "data_engineer"
+steward = "knowledge_steward"
+grain = "One product"
+description = "Typed product reference data."
+contains_pii = false
+pii_columns = []
+certification = "n/a"
+caveats = ""
+freshness_sla_hours = 24
+consumers = ["analytics_engineer"]
+retention_days = 0
+disposition = ""
+contract_version = 1
+adr_ref = ""
+how_to_use = ""
+
+[[table]]
+layer = "silver"
+schema = "product"
+table = "release"
+kind = "reference"
+owner_role = "data_engineer"
+steward = "knowledge_steward"
+grain = "One release"
+description = "Typed release reference data."
+contains_pii = false
+pii_columns = []
+certification = "n/a"
+caveats = ""
+freshness_sla_hours = 24
+consumers = ["analytics_engineer"]
+retention_days = 0
+disposition = ""
+contract_version = 1
+adr_ref = ""
+how_to_use = ""
+
+[[table]]
+layer = "silver"
+schema = "product"
+table = "topic"
+kind = "reference"
+owner_role = "data_engineer"
+steward = "knowledge_steward"
+grain = "One support topic"
+description = "Typed topic reference data."
+contains_pii = false
+pii_columns = []
+certification = "n/a"
+caveats = ""
+freshness_sla_hours = 24
+consumers = ["analytics_engineer"]
+retention_days = 0
+disposition = ""
+contract_version = 1
+adr_ref = ""
+how_to_use = ""
+
+[[table]]
+layer = "silver"
+schema = "ops"
+table = "reject"
+kind = "reject"
+owner_role = "data_engineer"
+steward = "support_steward"
+grain = "One rejected or held row"
+description = "Operational reject records for the platform."
+contains_pii = false
+pii_columns = []
+certification = "n/a"
+caveats = ""
+freshness_sla_hours = 24
+consumers = ["data_engineer"]
+retention_days = 0
+disposition = ""
+contract_version = 1
+adr_ref = ""
+how_to_use = ""
+
+[[table]]
+layer = "silver"
+schema = "ops"
+table = "dq_results"
+kind = "reference"
+owner_role = "data_engineer"
+steward = "support_steward"
+grain = "One data-quality check result"
+description = "Operational dq results records for the platform."
+contains_pii = false
+pii_columns = []
+certification = "n/a"
+caveats = ""
+freshness_sla_hours = 24
+consumers = ["data_engineer"]
+retention_days = 0
+disposition = ""
+contract_version = 1
+adr_ref = ""
+how_to_use = ""
+
+[[table]]
+layer = "silver"
+schema = "ops"
+table = "lineage"
+kind = "reference"
+owner_role = "data_engineer"
+steward = "support_steward"
+grain = "One script run and output table"
+description = "Operational lineage records for the platform."
+contains_pii = false
+pii_columns = []
+certification = "n/a"
+caveats = ""
+freshness_sla_hours = 24
+consumers = ["data_engineer"]
+retention_days = 0
+disposition = ""
+contract_version = 1
+adr_ref = ""
+how_to_use = ""
+
+[[table]]
+layer = "silver"
+schema = "ops"
+table = "table_registry"
+kind = "reference"
+owner_role = "data_engineer"
+steward = "support_steward"
+grain = "One registered table"
+description = "Operational table registry records for the platform."
+contains_pii = false
+pii_columns = []
+certification = "n/a"
+caveats = ""
+freshness_sla_hours = 24
+consumers = ["data_engineer"]
+retention_days = 0
+disposition = ""
+contract_version = 1
+adr_ref = ""
+how_to_use = ""
+
+[[table]]
+layer = "silver"
+schema = "ops"
+table = "standard_lint_results"
+kind = "reference"
+owner_role = "data_engineer"
+steward = "support_steward"
+grain = "One lint rule result"
+description = "Operational standard lint results records for the platform."
+contains_pii = false
+pii_columns = []
+certification = "n/a"
+caveats = ""
+freshness_sla_hours = 24
+consumers = ["data_engineer"]
+retention_days = 0
+disposition = ""
+contract_version = 1
+adr_ref = ""
+how_to_use = ""
+
+[[table]]
+layer = "silver"
+schema = "ops"
+table = "schema_drift_events"
+kind = "reference"
+owner_role = "data_engineer"
+steward = "support_steward"
+grain = "One schema drift event"
+description = "Operational schema drift events records for the platform."
+contains_pii = false
+pii_columns = []
+certification = "n/a"
+caveats = ""
+freshness_sla_hours = 24
+consumers = ["data_engineer"]
+retention_days = 0
+disposition = ""
+contract_version = 1
+adr_ref = ""
+how_to_use = ""
+
+[[table]]
+layer = "silver"
+schema = "ops"
+table = "run_ledger"
+kind = "reference"
+owner_role = "data_engineer"
+steward = "support_steward"
+grain = "One script run"
+description = "Operational run ledger records for the platform."
+contains_pii = false
+pii_columns = []
+certification = "n/a"
+caveats = ""
+freshness_sla_hours = 24
+consumers = ["data_engineer"]
+retention_days = 0
+disposition = ""
+contract_version = 1
+adr_ref = ""
+how_to_use = ""
+
+[[table]]
+layer = "gold"
+schema = "support_analytics"
+table = "dim_topic"
+kind = "dim"
+owner_role = "analytics_engineer"
+steward = "support_steward"
+grain = "One support topic"
+description = "Topic taxonomy with product area."
+contains_pii = false
+pii_columns = []
+certification = "certified"
+caveats = ""
+freshness_sla_hours = 24
+consumers = ["analyst", "business_user"]
+retention_days = 0
+disposition = ""
+contract_version = 1
+adr_ref = ""
+how_to_use = "SELECT * FROM dim_topic ORDER BY topic_id"
+
+[[table]]
+layer = "gold"
+schema = "support_analytics"
+table = "fct_ticket"
+kind = "fct"
+owner_role = "analytics_engineer"
+steward = "support_steward"
+grain = "One non-duplicate ticket"
+description = "Resolution time, message count and satisfaction per ticket; no personal data."
+contains_pii = false
+pii_columns = []
+certification = "certified"
+caveats = ""
+freshness_sla_hours = 24
+consumers = ["analyst", "business_user"]
+retention_days = 0
+disposition = ""
+contract_version = 1
+adr_ref = ""
+how_to_use = "SELECT product, avg(resolution_hours) FROM fct_ticket GROUP BY 1"
+
+[[table]]
+layer = "gold"
+schema = "support_analytics"
+table = "agg_resolution_by_topic_month"
+kind = "agg"
+owner_role = "analytics_engineer"
+steward = "support_steward"
+grain = "One topic and month"
+description = "Ticket volume and average time to resolve per topic and month."
+contains_pii = false
+pii_columns = []
+certification = "certified"
+caveats = ""
+freshness_sla_hours = 24
+consumers = ["analyst", "business_user"]
+retention_days = 0
+disposition = ""
+contract_version = 1
+adr_ref = ""
+how_to_use = "SELECT * FROM agg_resolution_by_topic_month ORDER BY month_start_date"
+
+[[table]]
+layer = "gold"
+schema = "knowledge_health"
+table = "agg_article_coverage"
+kind = "agg"
+owner_role = "analytics_engineer"
+steward = "knowledge_steward"
+grain = "One topic and product"
+description = "Recent tickets per current article: which topics lack documentation."
+contains_pii = false
+pii_columns = []
+certification = "certified"
+caveats = ""
+freshness_sla_hours = 24
+consumers = ["analyst", "business_user"]
+retention_days = 0
+disposition = ""
+contract_version = 1
+adr_ref = ""
+how_to_use = "SELECT * FROM agg_article_coverage ORDER BY tickets_per_article DESC"
+
+[[table]]
+layer = "gold"
+schema = "knowledge_health"
+table = "stale_article_report"
+kind = "agg"
+owner_role = "analytics_engineer"
+steward = "knowledge_steward"
+grain = "One article version that is not current"
+description = "Article versions that are deprecated or superseded, with their age."
+contains_pii = false
+pii_columns = []
+certification = "certified"
+caveats = ""
+freshness_sla_hours = 24
+consumers = ["analyst", "business_user"]
+retention_days = 0
+disposition = ""
+contract_version = 1
+adr_ref = ""
+how_to_use = "SELECT * FROM stale_article_report WHERE status='published'"
+
+[[table]]
+layer = "gold"
+schema = "knowledge_health"
+table = "ai_ready_document"
+kind = "reference"
+owner_role = "analytics_engineer"
+steward = "knowledge_steward"
+grain = "One document version (article version or resolved ticket)"
+description = "Masked, deduplicated, provenance-tagged text; the only input to platinum."
+contains_pii = false
+pii_columns = []
+certification = "certified"
+caveats = ""
+freshness_sla_hours = 24
+consumers = ["analyst", "business_user", "data_engineer"]
+retention_days = 0
+disposition = ""
+contract_version = 1
+adr_ref = ""
+how_to_use = "SELECT document_type, count(*) FROM ai_ready_document GROUP BY 1"
+
+[[table]]
+layer = "gold"
+schema = "ops"
+table = "lineage"
+kind = "reference"
+owner_role = "analytics_engineer"
+steward = "support_steward"
+grain = "One script run and output table"
+description = "Lineage of gold builds."
+contains_pii = false
+pii_columns = []
+certification = "n/a"
+caveats = ""
+freshness_sla_hours = 24
+consumers = ["analytics_engineer"]
+retention_days = 0
+disposition = ""
+contract_version = 1
+adr_ref = ""
+how_to_use = ""
+
+[[table]]
+layer = "platinum"
+schema = "serving"
+table = "kb_chunk"
+kind = "serving"
+owner_role = "data_engineer"
+steward = "knowledge_steward"
+grain = "One chunk of one document in one index version"
+description = "Searchable knowledge-base chunks (public tier)."
+contains_pii = false
+pii_columns = []
+certification = "certified"
+caveats = ""
+freshness_sla_hours = 0
+consumers = ["support_bot", "agent_assist"]
+retention_days = 0
+disposition = ""
+contract_version = 1
+adr_ref = ""
+how_to_use = "GET /v1/search?q=..."
+
+[[table]]
+layer = "platinum"
+schema = "serving"
+table = "ticket_chunk"
+kind = "serving"
+owner_role = "data_engineer"
+steward = "knowledge_steward"
+grain = "One chunk of one document in one index version"
+description = "Resolved-ticket problem/resolution chunks (internal tier only)."
+contains_pii = false
+pii_columns = []
+certification = "certified"
+caveats = ""
+freshness_sla_hours = 0
+consumers = ["agent_assist"]
+retention_days = 0
+disposition = ""
+contract_version = 1
+adr_ref = ""
+how_to_use = "GET /v1/search?q=..."
+
+[[table]]
+layer = "platinum"
+schema = "serving"
+table = "index_version"
+kind = "reference"
+owner_role = "data_engineer"
+steward = "knowledge_steward"
+grain = "One index version"
+description = "Index lifecycle: building, candidate, active, retired."
+contains_pii = false
+pii_columns = []
+certification = "n/a"
+caveats = ""
+freshness_sla_hours = 0
+consumers = ["data_engineer"]
+retention_days = 0
+disposition = ""
+contract_version = 1
+adr_ref = ""
+how_to_use = ""
+
+[[table]]
+layer = "platinum"
+schema = "serving"
+table = "consumer_registry"
+kind = "reference"
+owner_role = "data_engineer"
+steward = "knowledge_steward"
+grain = "One registered consumer"
+description = "Who may call the API and at which tier."
+contains_pii = false
+pii_columns = []
+certification = "n/a"
+caveats = ""
+freshness_sla_hours = 0
+consumers = ["data_engineer"]
+retention_days = 0
+disposition = ""
+contract_version = 1
+adr_ref = ""
+how_to_use = ""
+
+[[table]]
+layer = "platinum"
+schema = "serving"
+table = "serving_audit"
+kind = "reference"
+owner_role = "data_engineer"
+steward = "knowledge_steward"
+grain = "One API request"
+description = "Request log without raw query text."
+contains_pii = false
+pii_columns = []
+certification = "n/a"
+caveats = ""
+freshness_sla_hours = 0
+consumers = ["data_engineer"]
+retention_days = 0
+disposition = ""
+contract_version = 1
+adr_ref = ""
+how_to_use = ""
+
+[[table]]
+layer = "platinum"
+schema = "serving"
+table = "lineage"
+kind = "reference"
+owner_role = "data_engineer"
+steward = "knowledge_steward"
+grain = "One script run and output table"
+description = "Lineage of platinum builds."
+contains_pii = false
+pii_columns = []
+certification = "n/a"
+caveats = ""
+freshness_sla_hours = 0
+consumers = ["data_engineer"]
+retention_days = 0
+disposition = ""
+contract_version = 1
+adr_ref = ""
+how_to_use = ""
+
+[[table]]
+layer = "platinum"
+schema = "serving"
+table = "purge_log"
+kind = "reference"
+owner_role = "data_engineer"
+steward = "knowledge_steward"
+grain = "One erasure sweep of the serving index"
+description = "Record of chunks deleted from every retained index version for erased tickets."
+contains_pii = false
+pii_columns = []
+certification = "n/a"
+caveats = ""
+freshness_sla_hours = 0
+consumers = ["data_engineer"]
+retention_days = 0
+disposition = ""
+contract_version = 1
+adr_ref = ""
+how_to_use = ""

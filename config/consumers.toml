@@ -1,0 +1,14 @@
+# Consumer registry (dummy keys only).
+[[consumer]]
+consumer_id = "support_bot"
+tiers = ["public"]
+rate_limit_per_minute = 120
+api_key = "dev-key-support-bot"
+owner = "support_operations"
+
+[[consumer]]
+consumer_id = "agent_assist"
+tiers = ["public", "internal"]
+rate_limit_per_minute = 60
+api_key = "dev-key-agent-assist"
+owner = "support_operations"

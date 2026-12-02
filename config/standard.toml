@@ -1,0 +1,74 @@
+# The medallion standard as data (video chapters 3, 4, 9, 10, 14). Lint rules M1-M10 read this file.
+layers = ["bronze", "silver", "gold", "platinum"]
+optional_layers = ["semantic"]          # declared but unused (docs/standard/05)
+environments = ["dev", "test", "prod"]
+sandbox_prefix = "sandbox"
+
+# Bronze schemas are named for the source system (chapter 4). Platform schemas exist in every lake catalog.
+sources = ["helpdesk", "knowledge_base", "product_catalog"]
+platform_schemas = ["ops"]
+vendor_names = ["salesforce", "hubspot", "stripe", "netsuite", "workday", "zendesk"]
+
+# Silver / gold / platinum schemas are named for the business (chapter 4).
+domains = ["support", "knowledge", "product"]            # silver
+subject_areas = ["support_analytics", "knowledge_health"]  # gold
+serving_areas = ["serving"]                                # platinum
+
+catalog_pattern = '^(bronze|silver|gold|platinum|semantic|sandbox)_(dev|test|prod)$'
+silver_allowed_kinds = ["entity", "history", "reference", "reject"]
+forbidden_in_silver_prefixes = ["agg_", "fct_", "dim_"]
+
+[retention]
+bronze_days = 30
+unresolved_alert_days = 3
+index_versions_kept = 2
+
+[contract]
+version = 1                              # bumping this requires an ADR reference in the registry
+
+# Declared privileges (chapter 10). Declared and statically linted; platinum tiers are also enforced in code and SQL.
+[access.data_engineer]
+bronze = "read_write"
+silver = "read_write"
+gold = "read"
+platinum = "read_write"
+[access.platform_admin]
+bronze = "admin"
+silver = "admin"
+gold = "admin"
+platinum = "admin"
+[access.analytics_engineer]
+bronze = "none"
+silver = "read"
+gold = "read_write"
+platinum = "none"
+[access.data_steward]
+bronze = "none"
+silver = "read_masked"
+gold = "read"
+platinum = "none"
+[access.data_scientist]
+bronze = "none"
+silver = "read_approved_schemas"
+gold = "read"
+platinum = "read_approved_use"
+[access.analyst]
+bronze = "none"
+silver = "none"
+gold = "read"
+platinum = "none"
+[access.business_user]
+bronze = "none"
+silver = "none"
+gold = "read_approved_tools"
+platinum = "none"
+[access.support_bot]
+bronze = "none"
+silver = "none"
+gold = "none"
+platinum = "api_public"
+[access.agent_assist]
+bronze = "none"
+silver = "none"
+gold = "none"
+platinum = "api_public_internal"

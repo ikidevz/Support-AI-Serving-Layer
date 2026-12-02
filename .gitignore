@@ -1,0 +1,17 @@
+bin/
+.env
+lake/
+fixtures/
+extracts/
+source_files/
+state/
+reports/
+__pycache__/
+.venv/
+*.duckdb
+.ruff_cache/
+.pytest_cache/
+*.egg-info/
+build/
+dist/
+.venv/

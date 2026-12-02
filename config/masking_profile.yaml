@@ -1,0 +1,19 @@
+# Masking profile (blueprint 7.5). `columns` = structured columns; `free_text` = value-based redaction.
+version: 1
+salt_setting: masking_salt
+columns:
+  customer.first_name:   {strategy: not_carried, reason: "identity not needed downstream"}
+  customer.last_name:    {strategy: not_carried, reason: "identity not needed downstream"}
+  customer.email_address: {strategy: not_carried, reason: "identity not needed downstream"}
+  customer.phone:        {strategy: not_carried, reason: "identity not needed downstream"}
+  customer.customer_id:  {strategy: hash, params: {algo: hmac-sha256}, silver_column: customer_key, reversible: false}
+  agent.full_name:       {strategy: fake, params: {seeded: true}, reversible: false}
+  agent.email_address:   {strategy: not_carried, reason: "identity not needed downstream"}
+  agent.username:        {strategy: hash, params: {algo: hmac-sha256}, silver_column: username_hash, reversible: false}
+  ticket_message.body:   {strategy: redact_free_text, placeholders: typed}
+  ticket.subject:        {strategy: redact_free_text, placeholders: typed}
+  article_version.body:  {strategy: redact_free_text, placeholders: typed}
+free_text:
+  detectors: [email, credit_card, phone, ssn]
+  placeholders: {email: "[EMAIL]", credit_card: "[CARD]", phone: "[PHONE]", ssn: "[ID]", erased: "[ERASED]"}
+  known_limit: "Person names inside free text are not detected (documented limit; measured in spike S3)."

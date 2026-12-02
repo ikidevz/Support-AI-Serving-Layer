@@ -1,0 +1,127 @@
+# Authored topic bank (blueprint section 3.1). The ONLY non-generated input: it carries the meaning.
+# Rules (enforced by `support_ai.generate.topic_bank.lint`):
+#  1. ticket and article phrasings never share a sentence; Jaccard of content words <= 0.5 for every pair
+#  2. ticket phrasings are first person / conversational; article phrasings are impersonal
+#  3. steps are imperative, one action each, 8 to 25 words
+#  4. tags are lower-case hyphenated slugs
+topics:
+- {id: T01, title: Password reset email not arriving, area: Accounts, tags: [password-reset, email-delivery],
+   ticket: ["I asked for a password reset and nothing came to my inbox.", "The reset link email never shows up, even after waiting an hour.", "I keep clicking forgot password but I get no email."],
+   article: ["Password reset messages are not delivered to the registered address.", "Reset links are delayed or filtered before reaching the inbox.", "No email is received after a credential reset is requested."],
+   steps: ["Confirm the address on the account matches the one used for the request.", "Check spam and quarantine folders for messages from the support domain.", "Add the support sender to the safe list and request a new link.", "If nothing arrives within fifteen minutes, ask support to resend from the admin console."]}
+- {id: T02, title: Two-factor code not received, area: Security, tags: [two-factor, sms-delivery],
+   ticket: ["The verification code never arrives when I try to log in.", "I am not getting the text with my 2FA code.", "My authenticator code is rejected every time I sign in."],
+   article: ["Security codes sent by text message are delayed or not delivered.", "Authentication codes are refused because the device clock is out of sync.", "A second-factor prompt cannot be completed without a valid code."],
+   steps: ["Confirm the phone number saved on the account is correct and can receive messages.", "Wait sixty seconds before requesting another code so the first one is not invalidated.", "Sync the device clock with network time if an authenticator app is used.", "Use a backup code or ask an administrator to reset the second factor."]}
+- {id: T03, title: Account locked after failed logins, area: Security, tags: [account-locked, failed-login],
+   ticket: ["I typed my password wrong a few times and now my account is locked.", "It says too many attempts and I cannot get back in.", "I am locked out and the unlock email never helped."],
+   article: ["Accounts are suspended temporarily after repeated unsuccessful sign-in attempts.", "A lockout remains active until the cooldown ends or an administrator releases it.", "Excessive authentication failures trigger a protective block on the user."],
+   steps: ["Wait thirty minutes for the automatic lockout period to expire.", "Reset the password from the sign-in page to clear the failure counter.", "Ask an organization administrator to unlock the user from the admin console.", "Review recent sign-in activity for unfamiliar locations after regaining access."]}
+- {id: T04, title: Single sign-on login loop, area: Security, tags: [sso, login-loop],
+   ticket: ["I sign in with my company login and it just sends me back to the login page.", "Single sign-on keeps redirecting in circles and never lets me in.", "After I enter my work credentials the page reloads and asks again."],
+   article: ["Federated sign-in redirects repeatedly when the identity provider assertion is rejected.", "A misconfigured callback address causes the browser to cycle between login screens.", "Session cookies blocked by the browser prevent the sign-in flow from completing."],
+   steps: ["Clear cookies for the product domain and the identity provider, then retry.", "Confirm third-party cookies are allowed for the sign-in page.", "Check that the callback address in the identity provider matches the configured one.", "Ask an administrator to verify the certificate and clock settings of the provider."]}
+- {id: T05, title: Cannot change email address, area: Accounts, tags: [change-email, profile],
+   ticket: ["I want to use a new email for my account but the change will not save.", "The option to update my email is greyed out.", "I changed my address and it keeps showing the old one."],
+   article: ["Email address updates require confirmation from the new address before they apply.", "Profile fields managed by the organization cannot be edited by individual users.", "A pending verification keeps the previous address active."],
+   steps: ["Open the profile page and enter the new address again.", "Click the confirmation link sent to the new address within one day.", "Check whether the organization manages profile fields through single sign-on.", "Ask an administrator to change the address if editing is locked."]}
+- {id: T06, title: Delete account and export data, area: Accounts, tags: [account-deletion, data-export],
+   ticket: ["How do I close my account and keep a copy of my information?", "I need all my data downloaded before I delete everything.", "Please remove my account completely."],
+   article: ["Account closure permanently removes workspace content after a retention period.", "A full data export can be requested from the privacy settings before deletion.", "Deletion requests are processed after ownership of shared resources is transferred."],
+   steps: ["Request a data export from the privacy settings and wait for the download link.", "Transfer ownership of shared workspaces to another member.", "Confirm the deletion request from the email sent to the account address.", "Contact support if the account is still active after seven days."]}
+- {id: T07, title: Double charge on invoice, area: Billing, tags: [billing-duplicate-charge, refund],
+   ticket: ["I was charged twice for the same month.", "There are two identical payments on my card statement.", "My card got billed double this cycle."],
+   article: ["A subscription invoice is collected twice in one billing cycle.", "A duplicate payment appears for a single invoice.", "Two identical authorizations are posted for one charge."],
+   steps: ["Compare the invoice number on both charges.", "If one authorization is pending, wait up to five business days for it to drop.", "If both are settled, open a billing request with both transaction references.", "Refunds are issued to the original payment method."]}
+- {id: T08, title: Invoice PDF download fails, area: Billing, tags: [invoice-download, pdf],
+   ticket: ["The invoice PDF will not download when I click it.", "I get a blank file when I try to save my receipt.", "My accountant needs the invoice but the download button does nothing."],
+   article: ["Invoice documents fail to generate when the billing profile is incomplete.", "Document downloads are blocked by browser pop-up restrictions.", "Receipts are unavailable until the payment has fully settled."],
+   steps: ["Allow pop-ups and downloads for the billing page in the browser.", "Complete the company name and address in the billing profile.", "Wait until the payment shows as settled and retry the download.", "Request the invoice by email from the billing page if the problem persists."]}
+- {id: T09, title: Change or upgrade plan, area: Billing, tags: [plan-change, upgrade],
+   ticket: ["I would like to move to the bigger plan, how do I do that?", "Can I switch down to a cheaper tier next month?", "The upgrade button says I cannot change my subscription."],
+   article: ["Plan changes take effect immediately for upgrades and at renewal for downgrades.", "Subscription tier modifications are limited to account owners and billing managers.", "Prorated charges apply when a higher tier is selected mid-cycle."],
+   steps: ["Sign in as an account owner or billing manager.", "Open the billing page and choose the new plan.", "Review the prorated amount shown before confirming the change.", "Schedule a downgrade for the next renewal date if an immediate change is not required."]}
+- {id: T10, title: Cancel subscription and refund, area: Billing, tags: [cancel-subscription, refund],
+   ticket: ["I want to cancel before the next payment and get my money back.", "I forgot to cancel and was charged for another year.", "How do I stop my subscription?"],
+   article: ["Cancellation stops renewal at the end of the paid period.", "Refund eligibility depends on the time elapsed since the most recent charge.", "Annual subscriptions are refundable within a limited window after renewal."],
+   steps: ["Open the billing page and select the cancel subscription option.", "Confirm the end date shown for the current paid period.", "Submit a refund request within fourteen days of the latest charge.", "Keep the confirmation email as proof of cancellation."]}
+- {id: T11, title: Payment method declined, area: Billing, tags: [payment-declined, card-error],
+   ticket: ["My card keeps getting rejected even though it works elsewhere.", "The payment fails with a declined message.", "I updated my card and the charge still will not go through."],
+   article: ["Card authorization failures are returned by the issuing bank.", "Payments are declined when the billing address does not match the card record.", "Expired or restricted cards cannot be charged for subscription renewals."],
+   steps: ["Verify the card number, expiry date and security code entered.", "Make sure the billing address matches the one held by the bank.", "Contact the card issuer to approve online recurring payments.", "Try a different payment method from the billing page."]}
+- {id: T12, title: Sync stuck on "syncing", area: Sync and data, tags: [sync-stuck, data-sync],
+   ticket: ["The app just says syncing forever and my changes never show up on my other device.", "Sync has been spinning since this morning.", "My data will not sync; the progress indicator never finishes."],
+   article: ["The sync indicator stays in progress and changes do not propagate.", "Synchronization does not complete and remains in a running state.", "Client and server data diverge because sync never finishes."],
+   steps: ["Check the network connection and retry.", "Sign out and sign in again to refresh the session.", "Clear the local cache from Settings.", "If the problem continues, collect the sync log and send it to support."]}
+- {id: T13, title: Imported CSV rejects rows, area: Sync and data, tags: [csv-import, import-errors],
+   ticket: ["My spreadsheet upload skips a lot of rows and I do not know why.", "The import says some lines were rejected.", "Half of my records are missing after I imported the file."],
+   article: ["Rows are rejected during import when required columns are empty or malformed.", "Date and number formats that do not match the template cause validation errors.", "Files saved with the wrong character encoding produce unreadable values."],
+   steps: ["Download the import template and compare its column headers with the file.", "Fill every required column and remove blank lines.", "Save the file as comma-separated text with UTF-8 encoding.", "Review the rejected rows report and correct each listed row."]}
+- {id: T14, title: Export to CSV times out, area: Sync and data, tags: [csv-export, timeout],
+   ticket: ["When I export my records the page just hangs and then fails.", "The download of my report never finishes.", "Exporting everything gives me a timeout error."],
+   article: ["Large exports exceed the request time limit when no filters are applied.", "Export jobs for big datasets run better when split by date range.", "Long-running downloads are interrupted by unstable connections."],
+   steps: ["Apply filters to reduce the number of records in the export.", "Split the export into smaller date ranges.", "Use the scheduled export option to receive a file by email.", "Retry on a stable wired connection."]}
+- {id: T15, title: Duplicate records after import, area: Sync and data, tags: [duplicate-records, csv-import],
+   ticket: ["Everything I imported now appears twice.", "I ran the upload again and now have copies of all my contacts.", "There are lots of repeated entries after the import."],
+   article: ["Importing the same file twice creates repeated records when no matching key is set.", "Duplicate entries are produced when the unique identifier column is missing.", "Merge tools can combine repeated records after the fact."],
+   steps: ["Stop any further imports until the duplicates are reviewed.", "Open the duplicates tool and filter by the import date.", "Merge or delete the repeated records in bulk.", "Include the unique identifier column in future import files."]}
+- {id: T16, title: Search returns no results, area: Sync and data, tags: [search, indexing],
+   ticket: ["I search for things I know exist and nothing comes up.", "The search box shows an empty list for everything.", "Newly added items cannot be found by searching."],
+   article: ["Search results are unavailable while the content index is rebuilding.", "Recent items appear in search after indexing completes.", "Filters left active on the search page hide matching entries."],
+   steps: ["Clear all filters on the search page.", "Wait ten minutes for recently added items to be indexed.", "Try the search again with a shorter keyword.", "Ask support to rebuild the search index if results remain empty."]}
+- {id: T17, title: API returns 401 unauthorized, area: Integrations, tags: [api-401, api-auth],
+   ticket: ["My requests to the API keep coming back unauthorized.", "I get a 401 error even though I just generated a new key.", "The integration worked yesterday and now every call is rejected."],
+   article: ["API calls fail with an authentication error response.", "Requests are rejected because the credential is missing, expired or malformed.", "A 401 status is returned for endpoints that require authentication."],
+   steps: ["Verify the key is sent in the authorization header.", "Confirm the key has not been revoked or expired.", "Check that the key's scope covers the endpoint.", "Regenerate the key and update the integration."]}
+- {id: T18, title: API rate limit reached (429), area: Integrations, tags: [api-429, rate-limit],
+   ticket: ["My script gets blocked with a too many requests error.", "The API says I hit a limit and stops answering.", "Calls started failing with 429 during our nightly job."],
+   article: ["Requests above the allowed rate return a 429 status with a retry interval.", "Rate limits are applied per key over a rolling window.", "Bursts of parallel calls exhaust the quota quickly."],
+   steps: ["Read the retry-after header and pause before sending the next request.", "Add exponential backoff to the client code.", "Reduce parallel calls and batch operations where possible.", "Request a higher limit from support with the expected traffic pattern."]}
+- {id: T19, title: Webhook not firing, area: Integrations, tags: [webhook, event-delivery],
+   ticket: ["Our endpoint never gets the notifications we configured.", "The webhook worked last week but nothing arrives now.", "I created a webhook and there are no calls at all."],
+   article: ["Event deliveries fail when the receiving endpoint is unreachable or returns errors.", "Webhooks are disabled automatically after repeated delivery failures.", "Subscriptions only send events for the types that were selected."],
+   steps: ["Confirm the endpoint is reachable from the public internet and returns a success status.", "Check the delivery log for recent failures and response codes.", "Re-enable the webhook if it was disabled after failures.", "Verify that the correct event types are selected for the subscription."]}
+- {id: T20, title: Slack integration disconnects, area: Integrations, tags: [slack, integration-disconnect],
+   ticket: ["The chat app connection keeps dropping and I have to reconnect.", "Our team channel stopped getting alerts again.", "Slack says the integration was removed but nobody did that."],
+   article: ["Workspace tokens expire when the authorizing user leaves or changes permissions.", "Chat integrations disconnect after the installing account is deactivated.", "Revoked app permissions stop message delivery to channels."],
+   steps: ["Reconnect the integration using an active workspace administrator account.", "Confirm the app is still installed and permitted in the chat workspace.", "Re-select the target channels for notifications.", "Use a shared service account for installation to avoid future disconnects."]}
+- {id: T21, title: Calendar shows wrong time zone, area: Integrations, tags: [calendar, time-zone],
+   ticket: ["My meetings show up an hour off in the calendar.", "Events appear at the wrong time after I travelled.", "The synced calendar uses a different time than my phone."],
+   article: ["Calendar events display in the time zone configured in the profile.", "Mismatched device and profile settings shift event times.", "Daylight saving changes can move recurring events by one hour."],
+   steps: ["Set the correct time zone in the profile preferences.", "Match the device time zone setting to the same region.", "Reconnect the calendar integration to refresh event data.", "Recreate recurring events that still show the wrong hour."]}
+- {id: T22, title: Dashboard loads slowly, area: Performance, tags: [slow-dashboard, performance],
+   ticket: ["My dashboard takes forever to open.", "Everything is really slow since the last update, especially the main dashboard.", "The home page spins for a minute before showing any data."],
+   article: ["Dashboard widgets take a long time to render.", "Page load time increases when many widgets or wide date ranges are used.", "Initial dashboard load exceeds the expected time."],
+   steps: ["Reduce the date range of the widgets.", "Remove widgets that are not in use.", "Disable browser extensions and retry.", "If load time stays above ten seconds, report the load time and browser version."]}
+- {id: T23, title: Scheduled report not delivered, area: Performance, tags: [scheduled-report, email-delivery],
+   ticket: ["The weekly report never reached my mailbox this Monday.", "I set up an automatic summary and it does not get sent.", "Our scheduled export stopped showing up in email."],
+   article: ["Scheduled reports are skipped when the owner account is inactive.", "Delivery of recurring summaries fails if the recipient list is empty.", "Reports exceeding the attachment limit are sent as links instead."],
+   steps: ["Confirm the schedule is enabled and the next run time is correct.", "Check that at least one valid recipient is listed.", "Look in spam folders for messages from the reporting sender.", "Run the report manually to confirm it generates without errors."]}
+- {id: T24, title: App crashes on launch, area: Mobile, tags: [app-crash, mobile-launch],
+   ticket: ["The app closes right after the logo appears.", "It crashes as soon as I open it on my phone.", "Every time I start the app it shuts down."],
+   article: ["The mobile application terminates during startup.", "A crash occurs at launch after an update or a cache problem.", "The app exits before the first screen loads."],
+   steps: ["Update to the latest app version.", "Restart the device.", "Clear the app cache or reinstall the app.", "If it still crashes, send the crash report from the device settings."]}
+- {id: T25, title: Push notifications not arriving, area: Mobile, tags: [push-notification, notifications],
+   ticket: ["I do not get alerts on my phone anymore.", "Notifications only show up when I open the app.", "My phone stays silent even though notifications are turned on."],
+   article: ["Push messages are not delivered when system notification permission is disabled.", "Battery optimization features suspend background delivery for the application.", "Signing out of the app removes the device registration for alerts."],
+   steps: ["Enable notifications for the app in the device system settings.", "Disable battery optimization for the app.", "Sign out and sign in again to register the device.", "Check that do-not-disturb mode is switched off."]}
+- {id: T26, title: Offline mode loses changes, area: Mobile, tags: [offline-mode, data-loss],
+   ticket: ["I edited things without internet and they vanished when I reconnected.", "My offline changes did not save.", "Some work I did on the train is gone."],
+   article: ["Edits made offline are uploaded when connectivity returns and the session is still valid.", "Conflicting changes from another device may overwrite offline edits.", "Cache clearing before sync removes unsent changes."],
+   steps: ["Reconnect to the network and keep the app open until the sync indicator finishes.", "Avoid clearing the cache or signing out before sync completes.", "Check the version history for the item to restore earlier content.", "Send the device log to support if changes are missing."]}
+- {id: T27, title: Cannot upload large file, area: Sync and data, tags: [file-upload, size-limit],
+   ticket: ["My big video will not upload, it fails halfway.", "The upload stops at around the same point every time.", "I get a file too large message."],
+   article: ["Files above the plan size limit are rejected during upload.", "Interrupted connections cause large transfers to fail without resuming.", "Unsupported file types are refused by the upload service."],
+   steps: ["Check the maximum file size allowed for the current plan.", "Compress the file or split it into smaller parts.", "Upload over a stable connection without switching networks.", "Confirm the file type is on the supported list."]}
+- {id: T28, title: Permission denied on shared folder, area: Security, tags: [permissions, shared-folder],
+   ticket: ["I was invited to a folder but it says I have no access.", "A colleague shared a folder and I cannot open it.", "Access denied appears when I click the shared link."],
+   article: ["Folder access depends on the role assigned to the invited member.", "Sharing links restricted to the organization reject outside accounts.", "Pending invitations must be accepted before permissions take effect."],
+   steps: ["Accept the pending invitation from the email sent to the account address.", "Sign in with the same account that was invited.", "Ask the folder owner to assign at least the viewer role.", "Request a new link if the existing one has expired."]}
+- {id: T29, title: Audit log missing events, area: Security, tags: [audit-log, compliance],
+   ticket: ["I cannot find yesterday's changes in the activity history.", "The audit trail has gaps for some users.", "Certain actions never appear in the log."],
+   article: ["Audit entries appear after a short processing delay.", "Log retention limits remove older events beyond the plan window.", "Some automated actions are recorded under service accounts."],
+   steps: ["Wait fifteen minutes and refresh the audit log page.", "Widen the date range and remove user filters.", "Check entries recorded under service accounts for automated actions.", "Export the log and compare it with the retention period of the plan."]}
+- {id: T30, title: Email notifications go to spam, area: Accounts, tags: [email-delivery, spam-filter],
+   ticket: ["All your emails land in my junk folder.", "I never see your messages unless I check spam.", "Notification emails keep getting filtered."],
+   article: ["Messages from the product domain are classified as bulk by some mail providers.", "Sender authentication records influence spam filtering decisions.", "Safe sender lists prevent automatic filtering of notifications."],
+   steps: ["Mark a notification email as not spam in the mailbox.", "Add the support sender address to the safe list.", "Ask the mail administrator to allow the product sending domain.", "Review notification preferences to reduce low-value messages."]}

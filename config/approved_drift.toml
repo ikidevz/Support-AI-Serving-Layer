@@ -1,0 +1,3 @@
+# Schema drift gate (B-03): a column in a source file that bronze does not know blocks the load.
+# After reviewing it, approve it here by its bare column name (not table.column), then re-run the stage.
+approve_drift = []   # e.g. ["language"]

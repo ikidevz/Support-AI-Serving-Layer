@@ -1,0 +1,23 @@
+name: ci
+on: [push, pull_request]
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: pgvector/pgvector:pg16
+        env: {POSTGRES_PASSWORD: postgres}
+        ports: ["5432:5432"]
+        options: >-
+          --health-cmd "pg_isready -U postgres" --health-interval 5s --health-retries 20
+    env:
+      PG_HOST: localhost
+      PG_ADMIN_PASSWORD: postgres
+      SAI_EMBEDDING_BACKEND: hashing
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - run: pip install -e ".[dev]"
+      - run: pytest -q          # unit + standard + end-to-end oracle tests (DuckDB lake)
+      - run: python tools/check_instruction.py   # every example in INSTRUCTION.md still produces its documented output

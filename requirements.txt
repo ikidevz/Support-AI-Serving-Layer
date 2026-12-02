@@ -1,0 +1,20 @@
+# Runtime dependencies. Install with:  python3 sai.py install      (same as: pip install -r requirements.txt)
+duckdb>=1.1                  # lake layers (bronze, silver, gold) as attached database files
+polars>=1.0                  # truth fixtures (parquet)
+pyarrow>=15                  # extract files (parquet)
+psycopg[binary]>=3.1         # PostgreSQL: helpdesk OLTP source and platinum serving store
+pgvector>=0.3                # vector column support for PostgreSQL
+pydantic>=2.6                # typed settings
+pydantic-settings>=2.2       # SAI_<KEY> environment overrides
+pyyaml>=6                    # topic bank, masking profile
+ftfy>=6.1                    # repair broken text encoding (mojibake)
+rapidfuzz>=3.5               # near-duplicate ticket detection
+numpy>=1.26                  # embeddings
+fastapi>=0.110               # retrieval API
+uvicorn>=0.29                # API server
+httpx>=0.27                  # FastAPI TestClient, used by the serving-contract stage (16)
+iki-pii-masker>=1.2          # second PII verification pass
+
+# Optional (install with the flags shown):
+#   python3 sai.py install --embeddings   ->  fastembed>=0.3          real local embedding model
+#   python3 sai.py install --minilake     ->  databricks-sdk>=0.30, minilake>=1.9   Databricks API emulator as the lake

@@ -1,0 +1,6 @@
+# Replace @your-username with your GitHub handle or team.
+*                       @your-username
+/config/standard.toml   @your-username
+/config/registry/       @your-username
+/sql/                   @your-username
+/src/support_ai/masking.py @your-username
