@@ -12,7 +12,7 @@ rapidfuzz>=3.5               # near-duplicate ticket detection
 numpy>=1.26                  # embeddings
 fastapi>=0.110               # retrieval API
 uvicorn>=0.29                # API server
-httpx>=0.27                  # FastAPI TestClient, used by the serving-contract stage (16)
+httpx>=0.29.0                  # FastAPI TestClient, used by the serving-contract stage (16)
 iki-pii-masker>=1.2          # second PII verification pass
 
 # Optional (install with the flags shown):
