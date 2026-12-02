@@ -1,5 +1,5 @@
 # Runtime dependencies. Install with:  python3 sai.py install      (same as: pip install -r requirements.txt)
-duckdb>=1.1                  # lake layers (bronze, silver, gold) as attached database files
+duckdb>=2.0.1                  # lake layers (bronze, silver, gold) as attached database files
 polars>=1.0                  # truth fixtures (parquet)
 pyarrow>=15                  # extract files (parquet)
 psycopg[binary]>=3.1         # PostgreSQL: helpdesk OLTP source and platinum serving store
