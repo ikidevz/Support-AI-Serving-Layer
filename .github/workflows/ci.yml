@@ -16,7 +16,7 @@ jobs:
       SAI_EMBEDDING_BACKEND: hashing
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@v7
         with: {python-version: "3.12"}
       - run: pip install -e ".[dev]"
       - run: pytest -q          # unit + standard + end-to-end oracle tests (DuckDB lake)
